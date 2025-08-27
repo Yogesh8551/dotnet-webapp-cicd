@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: yogeshwar
-        image: yogeshwar:$(Build.BuildId)
+        image: yogeshwar002.azurecr.io/yogeshwar:$(Build.BuildId)
         ports:
         - containerPort: 8080
