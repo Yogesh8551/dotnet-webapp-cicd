@@ -54,6 +54,14 @@ stages:
         manifests: '$(manifests)'
         containers: |
           $(acrLoginServer)/$(imageRepository):$(Build.BuildId)
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: 'azure-connection'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          az aks get-credentials --resource-group yogeshwar001 --name yogeshwaraks --overwrite-existing
+
     - script: |
         kubectl rollout status deploy/yogeshwar --timeout=120s
         kubectl get pods -o wide
