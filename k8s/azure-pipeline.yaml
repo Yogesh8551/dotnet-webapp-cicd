@@ -4,17 +4,13 @@ trigger:
 variables:
   vmImage: 'ubuntu-latest'
   acrLoginServer: 'yogeshwar002.azurecr.io'
-  imageRepository: 'yogeshwar' # repo inside ACR
-  dockerRegistryServiceConnection: 'acr-connection' # Docker Registry connection (from step 4)
-  kubernetesServiceConnection: 'aks-connection' # Kubernetes connection (from step 4)
+  imageRepository: 'yogeshwar'
+  dockerRegistryServiceConnection: 'acr-connection'
+  kubernetesServiceConnection: 'aks-connection'
   manifests: |
     k8s/deployment.yaml
     k8s/service.yaml
-
 stages:
-# =======================
-# Build & Push to ACR
-# =======================
 - stage: Build
   displayName: 'Build & Push'
   jobs:
@@ -27,7 +23,6 @@ stages:
       inputs:
         packageType: 'sdk'
         version: '9.0.x'
-
     - task: Docker@2
       displayName: 'Build and Push image to ACR'
       inputs:
@@ -37,14 +32,9 @@ stages:
         containerRegistry: '$(dockerRegistryServiceConnection)'
         tags: |
           $(Build.BuildId)
-
     - script: |
         echo "Image pushed: $(acrLoginServer)/$(imageRepository):$(Build.BuildId)"
       displayName: 'Show pushed image tag'
-
-# =======================
-# Deploy to AKS
-# =======================
 - stage: Deploy
   displayName: 'Deploy to AKS'
   dependsOn: Build
@@ -53,21 +43,9 @@ stages:
     pool:
       vmImage: $(vmImage)
     steps:
-    # Optionally render the final image for logs
+
     - script: echo "Deploying image $(acrLoginServer)/$(imageRepository):$(Build.BuildId)"
       displayName: 'Image to deploy'
-    - task: AzureCLI@2
-      inputs:
-        azureSubscription: 'azure-connection' # Azure connection (from step 4)
-        scriptType: 'bash'
-        scriptLocation: 'inlineScript'
-        inlineScript: |
-          az aks get-credentials \ 
-          --resource-group yogeshwar001 \
-          --name yogeshwaraks \
-          --overwrite-existing
-
-    # Deploy manifests and inject the container image+tag
     - task: KubernetesManifest@1
       displayName: 'Deploy manifests'
       inputs:
@@ -76,8 +54,6 @@ stages:
         manifests: '$(manifests)'
         containers: |
           $(acrLoginServer)/$(imageRepository):$(Build.BuildId)
-
-    # Wait for rollout success (optional but helpful)
     - script: |
         kubectl rollout status deploy/yogeshwar --timeout=120s
         kubectl get pods -o wide
