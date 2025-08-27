@@ -56,6 +56,16 @@ stages:
     # Optionally render the final image for logs
     - script: echo "Deploying image $(acrLoginServer)/$(imageRepository):$(Build.BuildId)"
       displayName: 'Image to deploy'
+    - task: AzureCLI@2
+      inputs:
+        azureSubscription: '<your-service-connection>'
+        scriptType: 'bash'
+        scriptLocation: 'inlineScript'
+        inlineScript: |
+          az aks get-credentials 
+          --resource-group yogeshwar001
+          --name yogeshwaraks
+          --overwrite-existing
 
     # Deploy manifests and inject the container image+tag
     - task: KubernetesManifest@1
