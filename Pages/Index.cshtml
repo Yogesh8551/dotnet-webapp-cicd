@@ -1,10 +1,29 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Yogeshwar | Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center" style="padding: 60px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+    <h1 style="font-size: 3rem; font-weight: bold; color: #2c3e50;">
+        🚀 Welcome to <span style="color:#0078D7;">Yogeshwar's Project</span>
+    </h1>
+    <p style="margin-top: 20px; font-size: 1.2rem; color: #555;">
+        Building powerful web apps with <strong>ASP.NET Core</strong>
+    </p>
+
+    <div style="margin-top: 40px;">
+        <a href="https://github.com/" target="_blank" 
+           style="background:#0078D7; color:white; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:600; transition:0.3s;">
+            🌐 Visit My GitHub
+        </a>
+        <a href="https://learn.microsoft.com/aspnet/core" target="_blank" 
+           style="margin-left:15px; background:#2ecc71; color:white; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:600; transition:0.3s;">
+            📘 Learn ASP.NET Core
+        </a>
+    </div>
+
+    <div style="margin-top: 50px; color:#888; font-size: 0.9rem;">
+        © @DateTime.Now.Year - Yogeshwar | All Rights Reserved
+    </div>
 </div>
