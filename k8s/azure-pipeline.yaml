@@ -58,7 +58,7 @@ stages:
       displayName: 'Image to deploy'
     - task: AzureCLI@2
       inputs:
-        azureSubscription: '<your-service-connection>'
+        azureSubscription: 'azure-connection' # Azure connection (from step 4)
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
