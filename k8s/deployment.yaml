@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yogeshwar
+  labels:
+    app: yogeshwar
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: yogeshwar
+  template:
+    metadata:
+      labels:
+        app: yogeshwar
+    spec:
+      containers:
+      - name: yogeshwar
+        image: yogeshwar:$(Build.BuildId)
+        ports:
+        - containerPort: 8080
