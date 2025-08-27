@@ -62,10 +62,7 @@ stages:
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
-          az aks get-credentials 
-          --resource-group yogeshwar001
-          --name yogeshwaraks
-          --overwrite-existing
+          az aks get-credentials --resource-group yogeshwar001--name yogeshwaraks --overwrite-existing
 
     # Deploy manifests and inject the container image+tag
     - task: KubernetesManifest@1
